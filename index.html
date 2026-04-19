@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI 产品经理个人站 — 工作 · 学习 · 生活" />
+  <title>占位站点标题 | AI PM — Work · Learn · Life</title>
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <!--
+    站点说明（维护者必读）：
+    1. 所有展示文案均为占位符，可直接替换 HTML 中的静态文本，或通过 js/site.js 中的 DEFAULT_DATA 批量维护。
+    2. 三大模块内容支持在页面内「添加条目」（写入 localStorage）；也可仅编辑 DEFAULT_DATA 作为纯静态站点使用。
+    3. 扩展新字段：在对应模块的卡片模板函数中增加 DOM 节点，并在数据对象中增加键即可。
+  -->
+
+  <header class="site-header" id="top">
+    <div class="site-header__inner">
+      <a class="site-logo" href="#top" aria-label="返回顶部">
+        <span class="site-logo__mark" aria-hidden="true"></span>
+        <span class="site-logo__text">占位姓名 / AI PM</span>
+      </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="mainNav"
+        aria-label="打开或关闭导航"
+      >
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <ul class="main-nav__list">
+          <li><button type="button" class="main-nav__link is-active" data-module="work">Work</button></li>
+          <li><button type="button" class="main-nav__link" data-module="learn">Learn</button></li>
+          <li><button type="button" class="main-nav__link" data-module="life">Life</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <!-- 首屏简介：可替换为你的自我介绍 / 一句话定位 -->
+    <section class="hero" aria-label="站点简介">
+      <p class="hero__eyebrow">占位副标题 · 例如「AI 产品 · 策略与落地」</p>
+      <h1 class="hero__title">这里是主标题占位：AI 产品经理个人站</h1>
+      <p class="hero__desc">
+        这里是简介占位：本页为单页三模块结构，下方 Work / Learn / Life 为固定分区，内部列表数据可在
+        <code>js/site.js</code> 的 <code>DEFAULT_DATA</code> 中维护，或使用页面内的「添加条目」写入浏览器本地存储。
+      </p>
+    </section>
+
+    <!-- ========== Work 模块：左侧模块导航 + 右侧卡片列表 ========== -->
+    <section
+      class="module module--work"
+      id="module-work"
+      data-module-panel="work"
+      aria-labelledby="work-heading"
+    >
+      <div class="module__head">
+        <h2 class="module__title" id="work-heading">Work</h2>
+        <p class="module__subtitle">
+          聚焦 AI 产品经理的核心能力沉淀。左侧为 5 个核心模块导航，右侧为对应模块下可无限扩展的内容卡片。
+        </p>
+      </div>
+      <div class="module__body work-layout">
+        <aside class="work-sidebar" aria-label="Work 模块导航">
+          <div class="work-sidebar__inner">
+            <div class="work-sidebar__top">
+              <p class="work-sidebar__label">Core Modules</p>
+            </div>
+            <div class="work-sidebar__list" id="workCategoryNav">
+              <!-- 由 JS 渲染分类导航 -->
+            </div>
+          </div>
+        </aside>
+        <div class="work-content">
+          <!-- Work 子页面（5 个固定模块） -->
+          <section class="work-page" data-work-page="ai-news" aria-label="AI 资讯">
+            <div class="work-content__head">
+              <p class="work-content__eyebrow">AI 资讯</p>
+              <p class="work-content__desc">跟踪大模型、Agent、竞品与行业动态，保持前沿认知和市场敏感度。</p>
+              <div class="work-content__actions">
+                <button type="button" class="btn btn--primary js-open-add" data-add-target="work">＋ 添加条目</button>
+              </div>
+            </div>
+            <ul class="card-grid card-grid--work" id="workList-ai-news" role="list"></ul>
+          </section>
+
+          <section class="work-page is-hidden" data-work-page="ai-tech-stack" aria-label="AI 技术栈">
+            <div class="work-content__head">
+              <p class="work-content__eyebrow">AI 技术栈</p>
+              <p class="work-content__desc">掌握大模型、RAG、向量库等核心技术，理解能力边界与落地可行性。</p>
+              <div class="work-content__actions">
+                <button type="button" class="btn btn--primary js-open-add" data-add-target="work">＋ 添加条目</button>
+              </div>
+            </div>
+            <ul class="card-grid card-grid--work" id="workList-ai-tech-stack" role="list"></ul>
+          </section>
+
+          <section class="work-page is-hidden" data-work-page="product-methodology" aria-label="产品方法论">
+            <div class="work-content__head">
+              <p class="work-content__eyebrow">产品方法论</p>
+              <p class="work-content__desc">
+                建立需求分析、产品设计、效果评估与迭代的完整 AI 产品思维，提高个人产品思维能力。
+              </p>
+              <div class="work-content__actions">
+                <button type="button" class="btn btn--primary js-open-add" data-add-target="work">＋ 添加条目</button>
+              </div>
+            </div>
+            <ul class="card-grid card-grid--work" id="workList-product-methodology" role="list"></ul>
+          </section>
+
+          <section class="work-page is-hidden" data-work-page="industry-business" aria-label="行业与商业能力">
+            <div class="work-content__head">
+              <p class="work-content__eyebrow">行业与商业能力</p>
+              <p class="work-content__desc">深耕行业业务规则与痛点，提升方案呈现、商务沟通与价值转化能力。</p>
+              <div class="work-content__actions">
+                <button type="button" class="btn btn--primary js-open-add" data-add-target="work">＋ 添加条目</button>
+              </div>
+            </div>
+            <ul class="card-grid card-grid--work" id="workList-industry-business" role="list"></ul>
+          </section>
+
+          <section class="work-page is-hidden" data-work-page="project-results" aria-label="项目成果">
+            <div class="work-content__head">
+              <p class="work-content__eyebrow">项目成果</p>
+              <p class="work-content__desc">
+                沉淀行业方案、AI 赋能实践、SOP 与技能总结，形成可复用、可展示的实战产出。
+              </p>
+              <div class="work-content__actions">
+                <button type="button" class="btn btn--primary js-open-add" data-add-target="work">＋ 添加条目</button>
+              </div>
+            </div>
+            <ul class="card-grid card-grid--work" id="workList-project-results" role="list"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Learn 模块：左侧导航 + 右侧子页面卡片 ========== -->
+    <section
+      class="module module--learn is-hidden"
+      id="module-learn"
+      data-module-panel="learn"
+      aria-labelledby="learn-heading"
+    >
+      <div class="module__head">
+        <h2 class="module__title" id="learn-heading">Learn</h2>
+        <p class="module__subtitle">
+          学习成长模块：左侧为固定栏目导航，右侧为栏目内容区与可扩展卡片。
+        </p>
+      </div>
+      <div class="module__body work-layout">
+        <aside class="work-sidebar" aria-label="Learn 模块导航">
+          <div class="work-sidebar__inner">
+            <div class="work-sidebar__top">
+              <p class="work-sidebar__label">Learn Modules</p>
+            </div>
+            <div class="work-sidebar__list" id="learnCategoryNav"></div>
+          </div>
+        </aside>
+        <div class="work-content">
+          <section class="learn-page" data-learn-page="spoken-expression" aria-label="口语表达">
+            <div class="work-content__head">
+              <p class="work-content__eyebrow">口语表达</p>
+              <p class="work-content__desc">记录表达训练、沟通复盘与结构化表达素材。</p>
+              <div class="work-content__actions">
+                <button type="button" class="btn btn--primary js-open-add" data-add-target="learn">＋ 添加条目</button>
+              </div>
+            </div>
+            <ul class="card-grid card-grid--work" id="learnList-spoken-expression" role="list"></ul>
+          </section>
+          <section class="learn-page is-hidden" data-learn-page="finance-expert" aria-label="理财达人">
+            <div class="work-content__head">
+              <p class="work-content__eyebrow">理财达人</p>
+              <p class="work-content__desc">记录理财知识、资产配置笔记与风险认知。</p>
+              <div class="work-content__actions">
+                <button type="button" class="btn btn--primary js-open-add" data-add-target="learn">＋ 添加条目</button>
+              </div>
+            </div>
+            <ul class="card-grid card-grid--work" id="learnList-finance-expert" role="list"></ul>
+          </section>
+          <section class="learn-page is-hidden" data-learn-page="account-operations" aria-label="账号经营（线上）">
+            <div class="work-content__head">
+              <p class="work-content__eyebrow">账号经营（线上）</p>
+              <p class="work-content__desc">记录线上账号定位、内容策略与增长复盘。</p>
+              <div class="work-content__actions">
+                <button type="button" class="btn btn--primary js-open-add" data-add-target="learn">＋ 添加条目</button>
+              </div>
+            </div>
+            <ul class="card-grid card-grid--work" id="learnList-account-operations" role="list"></ul>
+          </section>
+          <section class="learn-page is-hidden" data-learn-page="creative-exploration" aria-label="文创探索">
+            <div class="work-content__head">
+              <p class="work-content__eyebrow">文创探索</p>
+              <p class="work-content__desc">记录文创灵感、内容策划与创意项目沉淀。</p>
+              <div class="work-content__actions">
+                <button type="button" class="btn btn--primary js-open-add" data-add-target="learn">＋ 添加条目</button>
+              </div>
+            </div>
+            <ul class="card-grid card-grid--work" id="learnList-creative-exploration" role="list"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Life 模块：左侧导航 + 右侧子页面卡片 ========== -->
+    <section
+      class="module module--life is-hidden"
+      id="module-life"
+      data-module-panel="life"
+      aria-labelledby="life-heading"
+    >
+      <div class="module__head">
+        <h2 class="module__title" id="life-heading">Life</h2>
+        <p class="module__subtitle">
+          生活模块：左侧为固定栏目导航，右侧为栏目总起句与可扩展卡片区。
+        </p>
+      </div>
+      <div class="module__body work-layout">
+        <aside class="work-sidebar" aria-label="Life 模块导航">
+          <div class="work-sidebar__inner">
+            <div class="work-sidebar__top">
+              <p class="work-sidebar__label">Life Columns</p>
+            </div>
+            <div class="work-sidebar__list" id="lifeCategoryNav"></div>
+          </div>
+        </aside>
+        <div class="work-content">
+          <section class="life-page" data-life-page="energy-station" aria-label="能量站">
+            <div class="work-content__head">
+              <p class="work-content__eyebrow">能量站</p>
+              <p class="work-content__desc">e人能量场，碎片化持续为工作与成长充电续航。</p>
+              <div class="work-content__actions">
+                <button type="button" class="btn btn--primary js-open-add" data-add-target="life">＋ 添加条目</button>
+              </div>
+            </div>
+            <ul class="card-grid card-grid--life" id="lifeList-energy-station" role="list"></ul>
+          </section>
+          <section class="life-page is-hidden" data-life-page="reading" aria-label="阅读">
+            <div class="work-content__head">
+              <p class="work-content__eyebrow">阅读</p>
+              <p class="work-content__desc">记录书单、读书笔记与思考沉淀，在阅读中拓展认知边界，丰富精神世界。</p>
+              <div class="work-content__actions">
+                <button type="button" class="btn btn--primary js-open-add" data-add-target="life">＋ 添加条目</button>
+              </div>
+            </div>
+            <ul class="card-grid card-grid--life" id="lifeList-reading" role="list"></ul>
+          </section>
+          <section class="life-page is-hidden" data-life-page="wellness" aria-label="养生局">
+            <div class="work-content__head">
+              <p class="work-content__eyebrow">养生局</p>
+              <p class="work-content__desc">存储饮食、护眼与身心调理小知识，保持长期健康的内部状态。</p>
+              <div class="work-content__actions">
+                <button type="button" class="btn btn--primary js-open-add" data-add-target="life">＋ 添加条目</button>
+              </div>
+            </div>
+            <ul class="card-grid card-grid--life" id="lifeList-wellness" role="list"></ul>
+          </section>
+          <section class="life-page is-hidden" data-life-page="fitness" aria-label="健身局">
+            <div class="work-content__head">
+              <p class="work-content__eyebrow">健身局</p>
+              <p class="work-content__desc">存储力量训练、体态改善与运动计划的相关文章或视频，坚持自律提升外部状态。</p>
+              <div class="work-content__actions">
+                <button type="button" class="btn btn--primary js-open-add" data-add-target="life">＋ 添加条目</button>
+              </div>
+            </div>
+            <ul class="card-grid card-grid--life" id="lifeList-fitness" role="list"></ul>
+          </section>
+          <section class="life-page is-hidden" data-life-page="badminton" aria-label="羽毛球球局">
+            <div class="work-content__head">
+              <p class="work-content__eyebrow">羽毛球球局</p>
+              <p class="work-content__desc">记录打球心得、技巧复盘与运动快乐，保持活力与热爱。</p>
+              <div class="work-content__actions">
+                <button type="button" class="btn btn--primary js-open-add" data-add-target="life">＋ 添加条目</button>
+              </div>
+            </div>
+            <ul class="card-grid card-grid--life" id="lifeList-badminton" role="list"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>占位页脚 · 例如 © 2026 你的名字 · 联系方式占位</p>
+  </footer>
+
+  <!-- 详情弹层：Work / Learn 等「详情入口」复用 -->
+  <div class="modal" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal__backdrop js-close-modal" tabindex="-1"></div>
+    <div class="modal__panel">
+      <button type="button" class="modal__close js-close-modal" aria-label="关闭">×</button>
+      <p class="modal__eyebrow" id="detailModalEyebrow"></p>
+      <h3 class="modal__title" id="detailModalTitle"></h3>
+      <div class="modal__body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 添加条目弹层：字段按模块切换 -->
+  <div class="modal" id="addModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal__backdrop js-close-add" tabindex="-1"></div>
+    <div class="modal__panel modal__panel--wide">
+      <button type="button" class="modal__close js-close-add" aria-label="关闭">×</button>
+      <h3 class="modal__title" id="addModalTitle">添加条目</h3>
+      <form class="add-form" id="addForm">
+        <input type="hidden" name="targetModule" id="addTargetModule" value="work" />
+        <div class="add-form__fields" id="addFormFields"></div>
+        <div class="add-form__actions">
+          <button type="button" class="btn js-close-add">取消</button>
+          <button type="submit" class="btn btn--primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>
